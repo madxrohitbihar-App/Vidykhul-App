@@ -491,7 +491,7 @@
     <div id="authScreen" style="display: none;">
         <div class="card">
             <h2>Device Verification</h2>
-            <p style="color:var(--text-secondary); font-size: 13px; margin-bottom: 20px;">Get Key par click karke access token generate karein ya direct enter karein.</p>
+            <p style="color:var(--text-secondary); font-size: 13px; margin-bottom: 20px;">Get Key par click karke access token generate karein ya direct enter karein (24 Hours Unlock) .</p>
             
             <input type="text" id="accessKeyInput" class="key-input" placeholder="ENTER ACCESS TOKEN">
             
@@ -548,7 +548,7 @@
                 <div class="app-info">
                     <img src="https://i.postimg.cc/9Qr5MJ2g/image-search-1787482867101.png" class="app-icon" alt="Vidyakhul">
                     <div class="app-details">
-                        <span class="app-name">VIDYAKHUL</span>
+                        <span class="app-name">Vidyakhul</span>
                         <span class="app-tag">Server Active</span>
                     </div>
                 </div>
@@ -588,8 +588,8 @@
             const freshKey = generateSecretKey();
             localStorage.setItem("expected_app_key", freshKey);
 
-            // Fixed URL format with query parameter ?key=
-            const targetUrl = "https://madxrohitbihar-app.github.io/Vidykhul-getkey/?key=" + freshKey;
+            // Target URL (apne key page ka link yahan set kar sakte hain, abhi portal ka hi rakha hai)
+            const targetUrl = "https://madxrohitbihar-app.github.io/Vidykhul-key12/?key=" + freshKey;
             const apiUrl = `https://arolinks.com/api?api=${apiToken}&url=${encodeURIComponent(targetUrl)}`;
 
             const msgDiv = document.getElementById("status-msg");
@@ -676,7 +676,6 @@
             const urlKey = urlParams.get('key');
             if (urlKey) {
                 document.getElementById('accessKeyInput').value = urlKey;
-                // Automatically save it as expected key if user came back from key page with a key
                 localStorage.setItem("expected_app_key", urlKey);
             }
 
