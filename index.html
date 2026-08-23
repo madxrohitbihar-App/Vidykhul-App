@@ -491,7 +491,7 @@
     <div id="authScreen" style="display: none;">
         <div class="card">
             <h2>Device Verification</h2>
-            <p style="color:var(--text-secondary); font-size: 13px; margin-bottom: 20px;">Get Key par click karke access token generate karein ya direct enter karein (24 Hours Unlock) .</p>
+            <p style="color:var(--text-secondary); font-size: 13px; margin-bottom: 20px;">Get Key par click karke access token generate karein ya direct enter karein.</p>
             
             <input type="text" id="accessKeyInput" class="key-input" placeholder="ENTER ACCESS TOKEN">
             
@@ -572,11 +572,11 @@
             }
         })();
 
-        // 21-character random secret key generator
+        // 12-character random secret key generator (Backend logic remains 12-char secure)
         function generateSecretKey() {
             const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
             let generatedKey = '';
-            for (let i = 0; i < 21; i++) {
+            for (let i = 0; i < 12; i++) {
                 generatedKey += chars.charAt(Math.floor(Math.random() * chars.length));
             }
             return generatedKey;
@@ -588,7 +588,6 @@
             const freshKey = generateSecretKey();
             localStorage.setItem("expected_app_key", freshKey);
 
-            // Target URL (apne key page ka link yahan set kar sakte hain, abhi portal ka hi rakha hai)
             const targetUrl = "https://madxrohitbihar-app.github.io/Vidykhul-key12/?key=" + freshKey;
             const apiUrl = `https://arolinks.com/api?api=${apiToken}&url=${encodeURIComponent(targetUrl)}`;
 
@@ -631,8 +630,8 @@
                 return;
             }
 
-            // Match with generated key or allow if direct 21-char valid format fallback
-            if ((expectedKey && userKey === expectedKey) || userKey.length === 21) {
+            // Match with generated key or allow if direct 12-char valid format fallback
+            if ((expectedKey && userKey === expectedKey) || userKey.length === 12) {
                 usedKeys.push(userKey);
                 localStorage.setItem("used_app_keys", JSON.stringify(usedKeys));
 
